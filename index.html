@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Byte-ON</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="source">
+    <header>
+      <h1>Byte-ON</h1>
+      <p>Write a program, run it, and see the MIPS64 code it becomes.</p>
+    </header>
+
+    <div class="controls">
+      <label for="example">Example</label>
+      <select id="example"></select>
+      <button id="run" title="Ctrl + Enter">Run</button>
+    </div>
+
+    <div class="editor">
+      <pre id="lines" aria-hidden="true"></pre>
+      <div class="code">
+        <pre id="colors" aria-hidden="true"></pre>
+        <textarea id="code" aria-label="Byte-ON code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+      </div>
+    </div>
+
+    <h2>Output</h2>
+    <div id="output" aria-live="polite"></div>
+
+    <h2>The language</h2>
+    <dl>
+      <dt>num a = 5.</dt>      <dd>Whole number. Starts at 0 if you leave out the value.</dd>
+      <dt>text w = "Hi".</dt>  <dd>Text. Starts empty if you leave out the value.</dd>
+      <dt>a = a + 1.</dt>      <dd>Changes a variable. Math uses + - * / and ( ).</dd>
+      <dt>showme "a is [a]".</dt> <dd>Prints text. A name in [ ] prints its value.</dd>
+      <dt>showme a * 2.</dt>   <dd>Prints the result of an expression.</dd>
+      <dt>.</dt>               <dd>Ends every statement. Keep each statement on one line.</dd>
+    </dl>
+  </main>
+
+  <section class="results">
+    <nav role="tablist" aria-label="Results">
+      <button role="tab" data-tab="flow" aria-controls="flow" aria-selected="true">Flow</button>
+      <button role="tab" data-tab="mips" aria-controls="mips" aria-selected="false">MIPS64</button>
+      <button role="tab" data-tab="hex" aria-controls="hex" aria-selected="false">Hex</button>
+      <button role="tab" data-tab="tokens" aria-controls="tokens" aria-selected="false">Tokens</button>
+    </nav>
+    <p id="notice" hidden></p>
+    <div id="panels">
+      <div role="tabpanel" id="flow"></div>
+      <div role="tabpanel" id="mips" hidden></div>
+      <div role="tabpanel" id="hex" hidden></div>
+      <div role="tabpanel" id="tokens" hidden></div>
+    </div>
+  </section>
+
+  <!-- The C programs, compiled by buildweb.bat -->
+  <script src="parser.js"></script>
+  <script src="tokens.js"></script>
+  <script src="mips.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
