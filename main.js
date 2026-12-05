@@ -71,7 +71,6 @@ async function run() {
       return showNotice("This can't be translated to MIPS64. " + (mips.at(-1) || ""));
     }
 
-    showNotice("");
     showFlow(source);
     showMips(mips);
     showHex(mips, source.split("\n"));
@@ -84,18 +83,22 @@ async function run() {
 
 /* ----- Showing the results ----- */
 
+// Shown in the Flow, MIPS64, Hex and Tokens tabs when they can't be filled
 function showNotice(message) {
-  $("notice").textContent = message;
-  $("notice").hidden = message === "";
-  $("panels").hidden = message !== "";
+  for (const id of ["flow", "mips", "hex", "tokens"]) $(id).replaceChildren(make("p", "notice", message));
 }
 
 function showOutput(lines) {
+  let errors = 0;
   $("output").replaceChildren();
   for (const { text, error } of lines) {
     const match = text.match(/^LINE (\d+): (.*)$/);
-    if (match) $("output").append(make("div", error ? "error" : "", make("small", "", "Line " + match[1]), match[2]));
+    if (!match) continue;
+    if (error) errors++;
+    $("output").append(make("div", error ? "error" : "", make("small", "", "Line " + match[1]), match[2]));
   }
+  const status = errors ? `Finished with ${errors} error${errors > 1 ? "s" : ""}.` : "";
+  $("output").append(make("p", errors ? "status error" : "status", status));
 }
 
 function showFlow(source) {
@@ -224,5 +227,29 @@ for (const tab of document.querySelectorAll("[role=tab]")) {
     }
   };
 }
+
+// Drag the divider (or use the arrow keys on it) to resize the two sides
+let split = 50;
+const divider = $("divider");
+
+function setSplit(percent) {
+  split = Math.min(80, Math.max(20, percent));
+  $("workspace").style.setProperty("--split", split + "%");
+}
+
+divider.onpointerdown = (event) => {
+  divider.setPointerCapture(event.pointerId);
+  divider.onpointermove = (move) => {
+    const box = $("workspace").getBoundingClientRect();
+    setSplit(((move.clientX - box.left) / box.width) * 100);
+  };
+};
+divider.onpointerup = () => { divider.onpointermove = null; };
+divider.onkeydown = (event) => {
+  if (event.key === "ArrowLeft") setSplit(split - 5);
+  if (event.key === "ArrowRight") setSplit(split + 5);
+};
+
+$("openGuide").onclick = () => $("guide").showModal();
 
 loadExample();
