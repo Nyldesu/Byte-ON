@@ -6,10 +6,7 @@ c = (a * b) + 10 + (4 / 2).
 text word = "A".
 text word2 = "Name".
 showme "Hello, [word2]".
-showme "Result: [c]".
-
-num age = 19.
-showme "You are [age] years old".`,
+showme "Result: [c]".`,
   "Math": `num a = 15.
 num b = 3.
 num sum = a + b.
