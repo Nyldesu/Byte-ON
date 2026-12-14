@@ -1,25 +1,31 @@
 const EXAMPLES = {
-  "Variables and text": `num a = 1.
+  "Variables and text": `start:  
+num a = 1.
 num b = a + 3.
 num c.
 c = (a * b) + 10 + (4 / 2).
 text word = "A".
 text word2 = "Name".
 showme "Hello, [word2]".
-showme "Result: [c]".`,
-  "Math": `num a = 15.
+showme "Result: [c]".
+end.`,
+  "Math": `start:
+num a = 15.
 num b = 3.
 num sum = a + b.
 num product = sum * 4.
 num difference = product - 2.
 num quotient = difference / b.
 showme "Quotient: [quotient]".
-showme quotient + a * 2.`,
-  "With mistakes": `num a = 5
+showme quotient + a * 2.
+end.`,
+  "With mistakes": `start:
+num a = 5
 num b = 3.14.
 text w = 10.
 showme "c is [c]".
-showme "This line still runs".`
+showme "This line still runs".
+end.`
 };
 
 const $ = (id) => document.getElementById(id);
